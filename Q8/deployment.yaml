@@ -1,12 +1,13 @@
-apiVersion: apps/v1
+# Experiment 8: Kubernetes Deployment for Docker app
+# Deploys 2 replicas of the docker-app from Experiment 7
 
+apiVersion: apps/v1
 kind: Deployment
 
 metadata:
   name: docker-app
 
 spec:
-
   replicas: 2
 
   selector:
@@ -14,19 +15,13 @@ spec:
       app: docker-app
 
   template:
-
     metadata:
       labels:
         app: docker-app
 
     spec:
-
       containers:
-
-      - name: docker-app
-
-        image: docker-app:latest
-
-        ports:
-
-        - containerPort: 3000
+        - name: docker-app
+          image: docker-app:latest
+          ports:
+            - containerPort: 3000

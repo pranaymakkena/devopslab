@@ -1,71 +1,52 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-
-    <title>
-        Addition Program
-    </title>
-
-</head>
-
-<body>
-
-    <h2>
-        Addition Calculator
-    </h2>
-
-    <input
-        type="number"
-        id="num1"
-        placeholder="First Number"
-    >
-
-    <input
-        type="number"
-        id="num2"
-        placeholder="Second Number"
-    >
-
-    <button
-        onclick="addNumbers()"
-    >
-        Add
-    </button>
-
-    <h3 id="result"></h3>
-
-
-    <script>
-
-        function addNumbers() {
-
-            let num1 =
-                Number(
-                    document.getElementById(
-                        "num1"
-                    ).value
-                );
-
-            let num2 =
-                Number(
-                    document.getElementById(
-                        "num2"
-                    ).value
-                );
-
-
-            document.getElementById(
-                "result"
-            ).innerHTML =
-                "Result: " +
-                (num1 + num2);
-
+    <meta charset="UTF-8">
+    <title>Addition Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
         }
 
+        input {
+            padding: 8px;
+            margin: 4px;
+            width: 150px;
+        }
+
+        button {
+            padding: 8px 16px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Addition Calculator</h2>
+
+    <input type="number" id="num1" placeholder="First Number">
+    <input type="number" id="num2" placeholder="Second Number">
+    <br>
+    <button onclick="addNumbers()">Add</button>
+
+    <p id="result"></p>
+
+    <script>
+        function addNumbers() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            document.getElementById("result").textContent = "Result: " + (num1 + num2);
+        }
     </script>
 
 </body>
-
 </html>

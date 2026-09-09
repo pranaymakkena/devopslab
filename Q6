@@ -1,38 +1,107 @@
+# Experiment 6: Docker Commands for Content Management
+
+## Aim
+To explore and practice commonly used Docker commands for managing images and containers.
+
+---
+
+## Version and Info
+
 # Check Docker version
 docker --version
 
-# Display Docker information
+# Display system-wide Docker information
 docker info
 
-# List images
+---
+
+## Image Management
+
+# Download an image from Docker Hub
+docker pull node:20
+
+# List all local images
 docker images
+
+# Remove an image
+docker rmi IMAGE_ID
+
+---
+
+## Running Containers
+
+# Run a container (foreground)
+docker run node:20
+
+# Run a container in the background (detached mode)
+docker run -d node:20
+
+# Run with port mapping (host:container)
+docker run -d -p 8080:80 nginx
+
+# Run with a custom container name
+docker run -d --name mycontainer nginx
+
+# Run interactively (e.g., bash shell)
+docker run -it node:20 bash
+
+---
+
+## Container Management
 
 # List running containers
 docker ps
 
-# List all containers
+# List all containers (including stopped)
 docker ps -a
 
-# Download an image
-docker pull nginx
-
-# Run a container
-docker run nginx
-
-# Run container in background
-docker run -d nginx
-
-# Run with port mapping
-docker run -d -p 8080:80 nginx
-
-# Stop container
+# Stop a running container
 docker stop CONTAINER_ID
 
-# Start container
+# Start a stopped container
 docker start CONTAINER_ID
 
-# Remove container
+# Restart a container
+docker restart CONTAINER_ID
+
+# Remove a stopped container
 docker rm CONTAINER_ID
 
-# Remove image
-docker rmi IMAGE_ID
+# Remove a running container forcefully
+docker rm -f CONTAINER_ID
+
+---
+
+## Logs and Inspection
+
+# View container logs
+docker logs CONTAINER_ID
+
+# Inspect container details
+docker inspect CONTAINER_ID
+
+# Open a shell inside a running container
+docker exec -it CONTAINER_ID bash
+
+---
+
+## Building Images
+
+# Build an image from a Dockerfile in current directory
+docker build -t myapp:latest .
+
+# Tag an image
+docker tag myapp:latest myapp:v1
+
+---
+
+## Cleanup
+
+# Remove all stopped containers
+docker container prune
+
+# Remove all unused images
+docker image prune
+
+# Remove everything unused (containers, images, networks)
+docker system prune

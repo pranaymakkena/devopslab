@@ -1,68 +1,101 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Event Registration</title>
-
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            color: #333;
         }
 
         form {
+            background: white;
             width: 350px;
-            padding: 20px;
-            border: 1px solid gray;
+            padding: 24px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
         }
 
         input, select {
             width: 100%;
             padding: 8px;
-            margin: 8px 0;
+            margin-top: 4px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 4px;
         }
 
         button {
-            padding: 10px;
+            margin-top: 16px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #message {
+            margin-top: 12px;
+            color: green;
+            font-weight: bold;
         }
     </style>
 </head>
-
 <body>
 
     <h2>Event Registration Form</h2>
 
-    <form>
+    <form id="registrationForm" onsubmit="handleSubmit(event)">
 
-        <label>Name:</label>
-        <input type="text"
-               placeholder="Enter your name"
-               required>
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
 
-        <label>Email:</label>
-        <input type="email"
-               placeholder="Enter your email"
-               required>
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
 
-        <label>Phone Number:</label>
-        <input type="tel"
-               placeholder="Enter phone number"
-               required>
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" placeholder="Enter phone number" required>
 
-        <label>Event Type:</label>
-
-        <select>
-            <option>Technical Event</option>
-            <option>Cultural Event</option>
-            <option>Sports Event</option>
+        <label for="event">Event Type:</label>
+        <select id="event">
+            <option value="technical">Technical Event</option>
+            <option value="cultural">Cultural Event</option>
+            <option value="sports">Sports Event</option>
         </select>
 
-        <br><br>
+        <button type="submit">Register</button>
 
-        <button type="submit">
-            Register
-        </button>
+        <p id="message"></p>
 
     </form>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const event = document.getElementById("event").value;
+            document.getElementById("message").textContent =
+                name + " registered for " + event + " successfully!";
+        }
+    </script>
 
 </body>
 </html>

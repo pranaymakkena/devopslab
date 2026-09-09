@@ -1,6 +1,7 @@
 {
     "name": "docker-app",
     "version": "1.0.0",
+    "description": "Simple containerized Node.js app for Experiment 7",
     "main": "app.js",
     "scripts": {
         "start": "node app.js"

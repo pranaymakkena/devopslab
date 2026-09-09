@@ -1,14 +1,52 @@
-# Check Kubernetes cluster
-kubectl cluster-info
+# Experiment 8: Integrate Kubernetes and Docker
+# Uses the Docker image built in Experiment 7 (docker-app:latest)
 
-# View nodes
+---
+
+## Step 1: Build the Docker Image (from Q7 folder)
+
+docker build -t docker-app:latest ../Q7
+
+---
+
+## Step 2: Verify the Image
+
+docker images
+
+---
+
+## Step 3: Check Kubernetes Cluster
+
+kubectl cluster-info
 kubectl get nodes
 
-# Create deployment
+---
+
+## Step 4: Apply the Deployment
+
 kubectl apply -f deployment.yaml
 
-# View deployments
+---
+
+## Step 5: Verify Deployment and Pods
+
+# Check deployment status
 kubectl get deployments
 
-# View pods
+# Check running pods
 kubectl get pods
+
+# View pod details
+kubectl describe pod POD_NAME
+
+---
+
+## Step 6: Check Pod Logs
+
+kubectl logs POD_NAME
+
+---
+
+## Step 7: Clean Up
+
+kubectl delete deployment docker-app

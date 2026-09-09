@@ -1,3 +1,6 @@
+// Experiment 5: CI/CD Pipeline using Jenkins
+// Automates build, test, and deploy stages for app.js
+
 pipeline {
 
     agent any
@@ -5,37 +8,35 @@ pipeline {
     stages {
 
         stage('Build') {
-
             steps {
-
-                echo 'Building application...'
-
+                echo 'Build stage: preparing application...'
+                echo 'No compilation needed for Node.js'
             }
-
         }
 
         stage('Test') {
-
             steps {
-
-                echo 'Testing application...'
-
+                echo 'Test stage: running application...'
                 sh 'node app.js'
-
             }
-
         }
 
         stage('Deploy') {
-
             steps {
-
-                echo 'Deployment completed'
-
+                echo 'Deploy stage: deployment complete'
+                echo 'Application is ready'
             }
-
         }
 
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+        failure {
+            echo 'Pipeline failed'
+        }
     }
 
 }

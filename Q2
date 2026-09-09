@@ -1,39 +1,85 @@
+# Experiment 2: Git and GitHub Commands
+
+## Aim
+To explore and practice commonly used Git and GitHub commands.
+
+---
+
+## Git Configuration
+
 # Check Git version
 git --version
 
-# Configure user
+# Set global username and email
 git config --global user.name "Your Name"
 git config --global user.email "your@email.com"
 
-# Initialize repository
+# View current configuration
+git config --list
+
+---
+
+## Local Repository Operations
+
+# Initialize a new repository
 git init
 
 # Check repository status
 git status
 
-# Add files
+# Stage all files
 git add .
 
-# Commit changes
+# Stage a specific file
+git add filename.html
+
+# Commit staged files
 git commit -m "Initial commit"
 
-# View commits
+# View commit history
 git log
 
-# Create branch
+# View compact commit history
+git log --oneline
+
+---
+
+## Branching
+
+# List all branches
+git branch
+
+# Create a new branch
 git branch feature
 
-# Switch branch
+# Switch to a branch
 git checkout feature
 
-# Return to main branch
-git checkout main
+# Create and switch in one step
+git checkout -b feature
 
-# Add remote repository
+# Merge a branch into main
+git checkout main
+git merge feature
+
+# Delete a branch
+git branch -d feature
+
+---
+
+## Remote Repository (GitHub)
+
+# Add a remote repository
 git remote add origin REPOSITORY_URL
 
-# Push code
+# View remote URLs
+git remote -v
+
+# Push to GitHub
 git push -u origin main
 
-# Clone repository
+# Pull latest changes
+git pull origin main
+
+# Clone a repository
 git clone REPOSITORY_URL

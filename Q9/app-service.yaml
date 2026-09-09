@@ -1,21 +1,19 @@
-apiVersion: v1
+# Experiment 9: Kubernetes Service to expose the docker-app
+# Exposes the app externally via NodePort on port 80 → container port 3000
 
+apiVersion: v1
 kind: Service
 
 metadata:
   name: docker-app-service
 
 spec:
-
   selector:
     app: docker-app
 
   ports:
-
-  - protocol: TCP
-
-    port: 80
-
-    targetPort: 3000
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
 
   type: NodePort

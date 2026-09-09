@@ -1,38 +1,34 @@
-const {
-    Builder
-} = require(
-    "selenium-webdriver"
-);
+// Experiment 10: Install and Explore Selenium for Automated Testing
+// Opens Google in Chrome and confirms the page loaded successfully
 
-async function runTest() {
+// Installation (run once in terminal):
+//   npm install selenium-webdriver
 
-    let driver =
-        await new Builder()
+const { Builder, By } = require("selenium-webdriver");
 
-        .forBrowser(
-            "chrome"
-        )
-
-        .build();
+async function exploreSelenium() {
+    // Launch Chrome browser
+    let driver = await new Builder().forBrowser("chrome").build();
 
     try {
+        // Open Google
+        await driver.get("https://www.google.com");
 
-        await driver.get(
-            "https://www.google.com"
-        );
+        // Get and print the page title
+        let title = await driver.getTitle();
+        console.log("Page Title:", title);
 
-        console.log(
-            "Page opened successfully"
-        );
+        // Confirm page loaded
+        if (title.toLowerCase().includes("google")) {
+            console.log("TEST PASSED: Google opened successfully");
+        } else {
+            console.log("TEST FAILED: Unexpected page");
+        }
 
-    }
-
-    finally {
-
+    } finally {
+        // Always close the browser
         await driver.quit();
-
     }
-
 }
 
-runTest();
+exploreSelenium();
