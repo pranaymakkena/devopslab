@@ -17,7 +17,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Test stage: running application...'
-                sh 'node app.js'
+                bat 'node app.js'
             }
         }
 
@@ -27,16 +27,15 @@ pipeline {
                 echo 'Application is ready'
             }
         }
-
     }
 
     post {
         success {
             echo 'Pipeline completed successfully'
         }
+
         failure {
             echo 'Pipeline failed'
         }
     }
-
 }
